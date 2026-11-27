@@ -23,8 +23,10 @@ All outputs are written into `<m2m_subject>/PlanTUS/<ROI-name>/` and
 include surfaces (`*.surf.gii`/`*.stl`) and per-vertex metrics
 (`*.func.gii`).
 
-
 (c) Maximilian Lueckel, mlueckel@uni-mainz.de
+
+Avoidance implemented by Ana Grigoreva
+
 """
 import argparse
 import platform
