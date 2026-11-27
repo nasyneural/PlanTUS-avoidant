@@ -7,12 +7,12 @@ Transducer placement planning for transcranial ultrasound (TUS) that hits a targ
 
 An extension of [PlanTUS](https://doi.org/10.1016/j.brs.2025.08.013) (Lueckel, Vijayakumar & Bergmann, 2025). It keeps the PlanTUS pipeline (SimNIBS head model, built-in viewer, exports for k-Plan, Localite, Brainsight and BabelBrain) and adds:
 
-- **Any-part targeting:** the focus may sit anywhere in the target, which suits large targets such as the lateral ventricle. Optional center-of-mass targeting with avoidance is planned (see Roadmap).
+- **Any-part targeting:** the focus may sit anywhere in the target, which suits large targets such as the lateral ventricle. Optional center-of-gravity targeting with avoidance is planned (see Roadmap).
 - **An avoid region:** the focus must stay out of it, within a set overlap limit.
 - **Candidate maps:** every scalp point is checked with the placement rules and ranked.
 - **A live verdict:** the viewer says whether a picked placement will be accepted, and why.
 
-For standard center-of-mass targeting of a small target, use the original PlanTUS.
+For standard center-of-gravity targeting of a small target, use the original PlanTUS.
 
 > [!NOTE]
 > **In active development.** The core target/avoid planning works and is used in the lab, but new features are on the way (see [Roadmap](#roadmap)), and settings or output names may still change between versions. Feedback and bug reports are welcome via [Issues](../../issues).
@@ -100,7 +100,7 @@ Results go to `<m2m folder>/PlanTUS/<target name>/`. Each saved placement (`vtx<
 
 | | PlanTUS | PlanTUS-avoidant |
 |---|---|---|
-| Distance and tilt maps | to the target's center of mass | to the nearest part of the target |
+| Distance and tilt maps | to the target's center of gravity | to the nearest part of the target |
 | Default beam orientation | towards the target center | along the skin normal |
 | Focus position | normal-ray crossing midpoint (or distance to center) | on the beam axis, at `focus_depth_fraction` along the longest crossing |
 | Out-of-range focal distance | clamped | rejected (unless `clamp_focal_distance: true`) |
@@ -121,7 +121,7 @@ Unchanged:
 In progress:
 
 - [ ] **Several avoid regions** (repeat `--avoid_roi`), each with its own threshold and overlap limit
-- [ ] **Center-of-mass targeting with avoidance**, for small, compact targets
+- [ ] **Center-of-gravity targeting with avoidance**, for small, compact targets
 - [ ] **One tool for both modes**: original PlanTUS targeting and target/avoid planning, chosen with a flag
 - [ ] Separate results folders per mode and avoid-region set
 
